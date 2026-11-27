@@ -46,7 +46,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: #000000;
+  background: #000000e6;
   color: var(--ink-0);
   font-family: var(--f-body);
   min-height: 100vh;
@@ -55,7 +55,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* faint fixed grid + radial glow behind everything */
+/* faint fixed grid + radial glow behind everything ;
+*/
 body::before {
   content: "";
   position: fixed;
