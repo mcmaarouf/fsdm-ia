@@ -1,89 +1,58 @@
-// ==========================================
-// FSDM_AI Student Dashboard - Announcements
-// Google Sheets Remote Fetching
-// ==========================================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Announcements — FSDM AI Student</title>
+<!--<meta name="description" content="Exam dates, deadlines and department notices for the Applied Informatics & AI program at FSDM.">-->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="winter.css">
+</head>
+<body>
 
-const SHEET_ID = '1dpDjR7oCqcPQBw4VNGuCwWAGN8GsOiLicdbSawxLhmY';
-const SHEET_NAME = 'Sheet1';
+<canvas id="neural-canvas" aria-hidden="true"></canvas>
 
-// ==========================================
-// ألوان كل نوع (Category) — بدل الكلمات هنا
-// باش تطابق بالضبط الكلمات لي كتكتبها فـ Google Sheet
-// ==========================================
-function getCategoryColor(category) {
-  const colors = {
-    'إعلانات إدارية': '#3b82f6',  // أزرق
-    'إدارية': '#3b82f6',
-    'مهم': '#ef4444',             // أحمر
-    'مهمة': '#ef4444',
-    'عاجل': '#ef4444',
-    'إخبار': '#22c55e',           // أخضر
-    'إخبارات': '#22c55e',
-    'خبر': '#22c55e',
-    'امتحانات': '#fe5805',        // برتقالي
-    'امتحان': '#fe5805',
-    'INFO': '#3b82f6'
-  };
-  return colors[category] || '#94a3b8'; // لون رمادي افتراضي إلا ماكانش النوع معروف
-}
+<header class="hud">
+  <div class="hud-inner">
+    <a href="index.html" class="hud-mark"><span class="dot"></span> FSDM_AI // STUDENT</a>
+    <nav class="hud-nav">
+      <a href="index.html">HOME</a>
+      <a href="modules.html">MODULES</a>
+      <a href="schedule.html">SCHEDULE</a>
+      <a href="announcements.html" class="active">ANNOUNCEMENTS</a>
+    </nav>
+    <div class="hud-clock"><strong id="hud-clock-time">--:--:--</strong><span class="sep">|</span>FÈS, MA</div>
+    <div class="lang-switcher" aria-label="Language"><button data-lang="ar">AR</button><button data-lang="fr">FR</button><button data-lang="en">ENG</button></div>
+    <button class="hud-burger" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
 
-async function loadAnnouncements() {
-  const container = document.getElementById('announcements-container');
-  if (!container) return;
+<main class="wrap">
 
-  try {
-    const response = await fetch(`https://opensheet.elk.sh/${SHEET_ID}/${SHEET_NAME}`);
+  <div class="page-head">
+    <span class="eyebrow" id="feed-eyebrow">Signal feed</span>
+    <h1 id="announcements-title">Announcements</h1>
+    <p class="sub" id="announcements-sub">Exam dates, deadlines, and department notices.</p>
+  </div>
 
-    if (!response.ok) {
-      throw new Error(`HTTP Error Status: ${response.status}`);
-    }
+  <!-- الحاوية الديناميكية التي يتم ملؤها عبر announcements.js -->
+  <div id="announcements-container"></div>
 
-    const data = await response.json();
+</main>
 
-    if (!data || data.length === 0) {
-      renderEmptyState(container);
-      return;
-    }
+<footer>
+  <div class="wrap">
+    <span class="fine">FSDM_AI // STUDENT — Plateforme étudiante indépendante, non affiliée à l'administration officielle de la faculté.</span>
+    <span class="fine">Fès, Morocco</span>
+  </div>
+</footer>
 
-    container.innerHTML = data.map(item => {
-      // قراءة الأعمدة مع دعم الحروف الكبيرة وصغيرة لضمان عدم ضياع أي بيانات
-      const category = (item.category || item.Category || 'INFO').trim();
-      const date = item.date || item.Date || '';
-      const title = item.title || item.Title || '';
-      const desc = item.Content || item.content || item.desc || '';
-      const link = item.link || item.Link || '#';
-      const badgeColor = getCategoryColor(category);
-
-      return `
-        <div class="announcement-card" style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); padding: 16px; border-radius: 8px; margin-bottom: 12px;">
-          <div class="announcement-header" style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-            <span class="announcement-badge" style="background: ${badgeColor}; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem;">${category}</span>
-            <span class="announcement-date" style="color: #94a3b8; font-size: 0.85rem;">${date}</span>
-          </div>
-          <div class="announcement-body">
-            <strong style="color: #ffffff; font-size: 1.05rem; display: block; margin-bottom: 6px;">${title}</strong>
-            <p style="margin: 0; color: #cbd5e1; font-size: 0.9rem; line-height: 1.5;">${desc}</p>
-            ${link !== '#' ? `<a href="${link}" target="_blank" style="display: inline-block; margin-top: 10px; color: #60a5fa; font-size: 0.85rem; text-decoration: none;">رابط الإعلان ↗</a>` : ''}
-          </div>
-        </div>
-      `;
-    }).join('');
-
-  } catch (error) {
-    console.error('Error loading announcements from Google Sheets:', error);
-    renderEmptyState(container);
-  }
-}
-
-function renderEmptyState(container) {
-  container.innerHTML = `
-    <div class="empty-announcements panel">
-      <div class="empty-icon">◌</div>
-      <h2>لا توجد إعلانات حالياً</h2>
-      <p>لا توجد أي إعلانات جديدة في الوقت الحالي.</p>
-      <span class="mono">ANNOUNCEMENTS // CLEAR</span>
-    </div>
-  `;
-}
-
-document.addEventListener('DOMContentLoaded', loadAnnouncements);
+<script src="script.js"></script>
+<script src="announcements.js"></script>
+<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+<script src="winter.js"></script>
+</body>
+</html>
