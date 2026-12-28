@@ -1,0 +1,40 @@
+/* ===== Winter theme ===== */
+:root{
+  --bg-0:#06121f; --bg-1:#0a1b2e; --bg-2:#10263f;
+  --line:rgba(170,215,255,.14); --line-strong:rgba(190,225,255,.34);
+  --glass:rgba(20,48,78,.52); --glass-hi:rgba(34,72,110,.55);
+  --ink-0:#f2f9ff; --ink-1:#bcd3ea; --ink-2:#7f9bb8;
+  --signal:#cdeaff; --synapse:#6fd3ff; --pulse:#ff6b81;
+  --signal-dim:rgba(150,210,255,.6); --synapse-dim:rgba(111,211,255,.9);
+}
+body{background:#1a1a1a;}
+body::before{background:
+  radial-gradient(700px 420px at 15% 0%,rgba(111,211,255,.22),transparent 60%),
+  radial-gradient(600px 400px at 90% 15%,rgba(160,140,255,.18),transparent 60%);
+  -webkit-mask-image:none;mask-image:none;opacity:1;}
+#neural-canvas{display:none;}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;}
+.panel,.timetable-wrap,.announcement-card{
+  box-shadow:inset 0 3px 0 rgba(235,248,255,.75),inset 0 14px 22px -14px rgba(200,232,255,.55),0 14px 34px rgba(0,10,25,.45);
+  backdrop-filter:blur(8px);}
+.panel:hover,.announcement-card:hover{
+  box-shadow:inset 0 3px 0 #fff,0 0 28px rgba(111,211,255,.35);}
+.hud{border-bottom:2px solid rgba(220,242,255,.55);}
+h1 .grad{background:linear-gradient(90deg,#fff,#6fd3ff,#b7a8ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px rgba(111,211,255,.45));}
+.btn-primary{background:linear-gradient(135deg,#dff4ff,#6fd3ff);color:#06121f;border-color:transparent;}
+#snow.play{pointer-events:auto;touch-action:none;cursor:grab;}
+#snow-bar{position:fixed;bottom:16px;inset-inline-end:16px;z-index:61;display:flex;gap:8px;}
+#snow-bar button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-strong);background:var(--bg-2);color:#fff;font-size:22px;cursor:pointer;}
+#snow-bar button[aria-pressed="false"]{opacity:.6;}
+#b-play[aria-pressed="true"]{background:#6fd3ff;}
+body::before{display:none;}
+.panel,.timetable-wrap,.announcement-card{box-shadow:0 8px 24px rgba(0,0,0,.35);}
+.panel:hover,.announcement-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.5);}
+:root{--glass:rgba(48,48,48,.75);--glass-hi:rgba(60,60,60,.75);--bg-2:#303030;}
+section.panel[lang=fr]{margin-top:130px!important;color:#f2f5f8;}
+.semester-panel{margin-top:88px!important;}
+.module-card{border-top:3px solid #ecece9!important;}
+.deck{row-gap:72px!important;padding-top:56px;}
+.semester-panel{border-top-color:transparent!important;}
