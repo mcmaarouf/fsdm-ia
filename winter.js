@@ -52,16 +52,31 @@
     const dx = mouse.x - px, dy = mouse.y - (base - 60 * k), d = Math.hypot(dx, dy) || 1, f = Math.min(1, d / 80);
     p.lx += (dx / d * f - p.lx) * .12; p.ly += (dy / d * f - p.ly) * .12;
     x.save(); x.translate(px, base); x.scale(k * (1 + p.z * .7), k * (1 - p.z));
-    soft(0, -24, 28);
+    // chubby body, big head, beanie, curved scarf
+    const oval = (cx, cy, rx, ry) => { x.save(); x.translate(cx, cy); x.scale(1, ry / rx); soft(0, 0, rx); x.restore(); };
+    const curve = (x1, y1, qx, qy, x2, y2, color, w) => { x.strokeStyle = color; x.lineWidth = w; x.lineCap = 'round'; x.beginPath(); x.moveTo(x1, y1); x.quadraticCurveTo(qx, qy, x2, y2); x.stroke(); };
+    const main = p.scarf ? '#d9603f' : '#3f7fb5', dark = p.scarf ? '#b84a2e' : '#2f638f';
     for (const side of [-1, 1]) {
-      line(side * 14, -54, side * 34, -66, '#3d3a37', 3);
-      line(side * 34, -66, side * 35, -76, '#3d3a37', 2);
+      curve(side * 20, -30, side * 34, -30, side * 39, -46, '#7a5a40', 3.5);
+      circle(side * 39, -47, 5, main);
     }
-    const hx = p.lx * 5, hy = -68 + p.ly * 3;
-    soft(hx, hy, 19);
-    for (const side of [-1, 1]) circle(hx + side * 7 + p.lx * 5, hy - 4 + p.ly * 4, 2.6, '#2b2a29');
-    line(hx + p.lx * 6, hy + 3 + p.ly * 3, hx + p.lx * 20 + 3, hy + 6 + p.ly * 9, '#d97757', 5);
-    if (p.scarf) { line(-13, -50, 13, -50, '#d97757', 8); line(7, -48, 10, -31, '#c4603f', 7); }
+    oval(0, -22, 29, 25);
+    circle(0, -28, 2.6, '#33312f'); circle(0, -17, 2.6, '#33312f');
+    const hx = p.lx * 4, hy = -62 + p.ly * 2.5, fx = hx + p.lx * 5, fy = hy + p.ly * 3;
+    oval(hx, hy, 24, 22);
+    for (const side of [-1, 1]) {
+      circle(fx + side * 8, fy - 2, 3.4, '#22211f'); circle(fx + side * 8 + 1, fy - 3.2, 1.1, '#fff');
+      circle(fx + side * 14, fy + 6, 3.8, 'rgba(240,130,120,.45)');
+    }
+    curve(fx - 7, fy + 9, fx, fy + 15, fx + 7, fy + 9, '#33312f', 1.8);
+    x.fillStyle = '#ee8a3c'; x.beginPath(); x.moveTo(fx, fy + 1); x.lineTo(fx + 3 + p.lx * 14, fy + 5 + p.ly * 6); x.lineTo(fx, fy + 7); x.fill();
+    // beanie
+    x.fillStyle = main; x.beginPath(); x.moveTo(hx - 21, hy - 11); x.bezierCurveTo(hx - 18, hy - 36, hx + 18, hy - 36, hx + 21, hy - 11); x.fill();
+    curve(hx - 21, hy - 11, hx, hy - 17, hx + 21, hy - 11, dark, 7);
+    soft(hx, hy - 31, 6);
+    // scarf
+    curve(-18, -43, 0, -34, 18, -43, main, 9);
+    curve(9, -39, 15, -30, 13, -20, dark, 8);
     x.restore();
   }
   function draw() {
@@ -89,7 +104,7 @@
   addEventListener('pointerdown', e => {
     if (!on) return;
     for (const s of surf) for (const p of s.pals)
-      if (Math.hypot(e.clientX - s.l - s.w * p.q, e.clientY - (s.t - 6 - 45 * p.k)) < 42 * p.k) { pressed = p; e.preventDefault(); return; }
+      if (Math.hypot(e.clientX - s.l - s.w * p.q, e.clientY - (s.t - 6 - 48 * p.k)) < 46 * p.k) { pressed = p; e.preventDefault(); return; }
   });
   addEventListener('pointerup', () => { pressed = null; });
   addEventListener('pointercancel', () => { pressed = null; });
